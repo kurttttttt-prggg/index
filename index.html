@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy 1st Monthsary ❤️</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      margin: 0;
+      padding: 0;
+      text-align: center;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+   
+    .popup {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(255, 182, 193, 0.95);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      z-index: 9999;
+      transition: opacity 1s ease;
+    }
+    .popup h1 {
+      font-size: 2rem;
+      color: #b30059;
+      margin: 10px;
+    }
+    .popup p {
+      font-size: 1.2rem;
+      margin: 5px;
+    }
+    .popup button {
+      margin-top: 20px;
+      padding: 10px 20px;
+      font-size: 1rem;
+      border: none;
+      background: #b30059;
+      color: white;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    .popup button:hover {
+      background: #ff4d88;
+    }
+
+    header {
+      padding: 30px 15px;
+    }
+    header h1 {
+      font-size: 2rem;
+      color: #b30059;
+      margin: 0;
+    }
+    header p {
+      font-size: 1rem;
+    }
+    .music-control {
+      margin: 15px;
+    }
+
+   
+    .slider {
+      position: relative;
+      width: 100%;
+      max-width: 500px;
+      margin: 20px auto;
+      overflow: hidden;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      background: white;
+    }
+    .slides {
+      display: flex;
+      transition: transform 0.5s ease-in-out;
+    }
+    .slide {
+      min-width: 100%;
+      box-sizing: border-box;
+    }
+    .slide img {
+      width: 100%;
+      border-bottom: 3px solid #ff4d88;
+    }
+    .caption {
+      padding: 15px;
+      font-size: 1rem;
+    }
+
+    .nav-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background: rgba(255, 77, 136, 0.7);
+      border: none;
+      color: white;
+      font-size: 2rem;
+      padding: 5px 12px;
+      cursor: pointer;
+      border-radius: 50%;
+    }
+    .nav-btn:hover {
+      background: rgba(179, 0, 89, 0.9);
+    }
+    .prev { left: 10px; }
+    .next { right: 10px; }
+
+    footer {
+      padding: 20px;
+      background: #b30059;
+      color: white;
+      margin-top: 30px;
+    }
+
+    
+    .heart {
+      position: fixed;
+      bottom: -20px;
+      font-size: 24px;
+      color: #ff4d88;
+      animation: floatUp 6s linear infinite;
+      opacity: 0.8;
+      z-index: 1;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) scale(1); opacity: 0.8; }
+      50% { opacity: 1; }
+      100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+    }
+
+   
+     .envelope-container {
+    margin: 50px auto;
+    text-align: center;
+  }
+
+  .envelope {
+    position: relative;
+    width: 220px;   
+    height: 145px; 
+    margin: auto;
+    background: #ff4d88;
+    border-radius: 5px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    cursor: pointer;
+    overflow: hidden;
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+    border-left: 110px solid transparent; 
+    border-right: 110px solid transparent;
+    border-bottom: 70px solid #ffb6c1;
+    transform-origin: top;
+    transition: transform 1s ease;
+  }
+
+  .envelope-body {
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    height: 90px;
+    background: #ff4d88;
+  }
+
+  .letter {
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 190px;   
+    height: 200px;  
+    background: rgb(255, 255, 255);
+    padding: 15px;
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    transition: top 1.5s ease;
+    overflow-y: auto;   
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .letter {
+    top: -84px;  
+  }
+  </style>
+</head>
+<body>
+
+  <div class="popup" id="popup">
+    <h1>💖 Happy 1st Monthsary! 💖</h1>
+    <p>Thank you for being my happiness, my love, and my everything.</p>
+    <p>This is just the beginning of our forever 💕</p>
+    <button onclick="closePopup()">Open Surprise 🎁</button>
+  </div>
+
+  <header>
+    <h1>Happy 1st Monthsary, My Love ❤️</h1>
+    <p>Here’s to our beautiful journey together...</p>
+  </header>
+
+ 
+  <div class="music-control">
+    <audio id="bg-music" loop controls>
+      <source src="fave.mp3" type="audio/mpeg">
+    </audio>
+    <p>🎶 I Love You 🎶</p>
+  </div>
+
+  
+  <div class="envelope-container">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="envelope-body"></div>
+      <div class="letter">
+        <h3>My Love,</h3>
+        <p>
+          Happy 1st Monthsary! 🥰 
+         
+          hiii langgaa, happy 1st monthsary poo. thankk youu for being my happiness, number one supporter, 
+          guardian angel, basher, my bully, and my everything. ik sometimes nga pirmi taka gina awayy, 
+          pirmi sakit sa ulo, oa, over dramatic, and such. i'm sorryy. i hopee youu know that i lovee youuu 
+          very muchh and i really wanted to be youu until the end. thank youu for being kind to me, thankk youu 
+          for always there for me in my ups and downs, thankk youu for not leaving me, thankk youu for everything.
+          this is just the beginning of our forever. i loveee youuu always and forever, my palanggaa. 💕  
+        
+        </p>
+        <p>Forever yours,<br> Kurtingg 💘</p>
+      </div>
+    </div>
+    <p class="hint">💌 Tap the envelope to open</p>
+  </div>
+
+  
+  <div class="slider">
+    <div class="slides">
+      <div class="slide">
+        <img src="image1.jpeg.jpeg" alt="Us together">
+        <div class="caption">fave moment with you and first kiss💕</div>
+      </div>
+      <div class="slide">
+        <img src="image3.jpeg.jpeg" alt="Sweet memory">
+        <div class="caption">highlight ang sleepers hehehe 🥰</div>
+      </div>
+      <div class="slide">
+        <img src="image2.jpeg.jpeg" alt="Happy times">
+        <div class="caption">1st meet up yarn 💖</div>
+      </div>
+    </div>
+    <button class="nav-btn prev">❮</button>
+    <button class="nav-btn next">❯</button>
+  </div>
+
+  <footer>
+    <p>Forever yours, Kurtingg 💘</p>
+  </footer>
+
+  
+  <script>
+    function createHeart() {
+      const heart = document.createElement("div");
+      heart.classList.add("heart");
+      heart.innerHTML = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (4 + Math.random() * 3) + "s"; 
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+    setInterval(createHeart, 500);
+
+   
+    const slides = document.querySelector(".slides");
+    const slideCount = document.querySelectorAll(".slide").length;
+    let index = 0;
+
+    function showSlide(i) {
+      index = (i + slideCount) % slideCount;
+      slides.style.transform = `translateX(-${index * 100}%)`;
+    }
+
+    document.querySelector(".prev").addEventListener("click", () => showSlide(index - 1));
+    document.querySelector(".next").addEventListener("click", () => showSlide(index + 1));
+
+  
+    let startX = 0;
+    slides.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+    slides.addEventListener("touchend", e => {
+      let endX = e.changedTouches[0].clientX;
+      if (startX - endX > 50) showSlide(index + 1);
+      if (endX - startX > 50) showSlide(index - 1);
+    });
+
+    
+    function closePopup() {
+      const popup = document.getElementById("popup");
+      popup.style.opacity = "0";
+      setTimeout(() => popup.style.display = "none", 1000);
+      document.getElementById("bg-music").play();
+    }
+
+   
+    const envelope = document.getElementById("envelope");
+    envelope.addEventListener("click", () => {
+      envelope.classList.toggle("open");
+    });
+  </script>
+</body>
+</html>
